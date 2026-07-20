@@ -1,0 +1,57 @@
+# ==============================
+# SGI CONNECT APP (Console Version)
+# Works in Programiz
+# ==============================
+
+from datetime import datetime
+
+messages = []
+
+print("=" * 40)
+print("        SGI CONNECT APP")
+print("=" * 40)
+
+while True:
+    print("\nMENU")
+    print("1. Send Message")
+    print("2. View Messages")
+    print("3. Delete All Messages")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        sender = input("Enter your name: ")
+        receiver = input("Enter receiver name: ")
+        message = input("Enter message: ")
+        time = datetime.now().strftime("%H:%M:%S")
+
+        messages.append({
+            "sender": sender,
+            "receiver": receiver,
+            "message": message,
+            "time": time
+        })
+
+        print("\nMessage Sent Successfully!")
+
+    elif choice == "2":
+        if len(messages) == 0:
+            print("\nNo messages found.")
+        else:
+            print("\n------ CHAT HISTORY ------")
+            for msg in messages:
+                print(f"[{msg['time']}] {msg['sender']} -> {msg['receiver']}")
+                print(f"Message: {msg['message']}")
+                print("-" * 30)
+
+    elif choice == "3":
+        messages.clear()
+        print("\nAll messages deleted successfully.")
+
+    elif choice == "4":
+        print("\nThank you for using SGI CONNECT APP.")
+        break
+
+    else:
+        print("\nInvalid choice! Please try again.")
